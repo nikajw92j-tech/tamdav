@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   WHERE AM I? — design tokens
+   Deep navy surfaces, electric-blue / cyan accents.
+------------------------------------------------------------------- */
+@theme {
+  --color-ink-950: #04060c;
+  --color-ink-900: #070b15;
+  --color-ink-850: #0a1020;
+  --color-ink-800: #0e1629;
+  --color-ink-700: #152037;
+  --color-ink-600: #1e2b47;
+  --color-ink-500: #2a3a5c;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-fg: #e8eef9;
+  --color-fg-muted: #94a3c0;
+  --color-fg-subtle: #64748f;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-accent: #2f7bff;
+  --color-accent-strong: #1f63e0;
+  --color-accent-soft: #2f7bff26;
+  --color-cyan: #22d3ee;
+  --color-cyan-soft: #22d3ee1f;
+
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f43f5e;
+  --color-gold: #f5c451;
+  --color-silver: #c0cad8;
+  --color-bronze: #d08a52;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.6); opacity: 0.9; }
+    100% { transform: scale(2.4); opacity: 0; }
   }
 }
 
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink-950);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #2f7bff14, transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, #22d3ee0d, transparent 60%),
+    var(--color-ink-950);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #2f7bff55;
+}
+
+/* Thin scrollbars that match the theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-500) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-[var(--radius-card)] border border-white/[0.06] bg-ink-850/80 backdrop-blur-sm;
+  }
+  .card-hover {
+    @apply transition duration-200 hover:border-accent/40 hover:bg-ink-800/80;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-subtle;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent via-[#5aa2ff] to-cyan bg-clip-text text-transparent;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #ffffff08 25%, #ffffff12 37%, #ffffff08 63%);
+    background-size: 400% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(#ffffff08 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Leaflet theming
+------------------------------------------------------------------- */
+.leaflet-container {
+  background: #0b1222 !important;
+  font-family: var(--font-sans) !important;
+  cursor: crosshair !important;
+}
+.leaflet-container.map-readonly {
+  cursor: grab !important;
+}
+.leaflet-control-attribution {
+  background: #070b15cc !important;
+  color: var(--color-fg-subtle) !important;
+  font-size: 10px !important;
+  border-top-left-radius: 6px;
+}
+.leaflet-control-attribution a {
+  color: var(--color-fg-muted) !important;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: #0e1629 !important;
+  color: var(--color-fg) !important;
+  border-color: #ffffff14 !important;
+}
+.leaflet-bar {
+  border: 1px solid #ffffff14 !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+.wai-pin {
+  background: transparent;
+  border: none;
 }
